@@ -1,0 +1,16 @@
+#!/bin/bash
+# PDF身份证号码擦除工具 - macOS启动器
+
+# 获取应用所在目录
+APP_DIR="$(cd "$(dirname "$0")/../../.." && pwd)"
+
+# 切换到应用目录
+cd "$APP_DIR"
+
+# 激活虚拟环境
+if [ -d ".venv" ]; then
+    source .venv/bin/activate
+fi
+
+# 启动GUI
+exec python -m pdf_id_eraser.gui.main_window
